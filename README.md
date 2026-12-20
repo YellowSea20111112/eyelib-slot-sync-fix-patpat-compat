@@ -38,7 +38,6 @@ MIT.
 
 ## Credits
 
-- Patch: **YellowSeaFlame**
 - eyelib / dokimobs: TT432
 - PatPat: LopyMine
 
