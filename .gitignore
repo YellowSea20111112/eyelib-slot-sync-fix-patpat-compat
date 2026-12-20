@@ -1,0 +1,12 @@
+# Build output
+build/
+classes/
+
+# Built jars are published as GitHub Release assets, not committed to the tree
+*.jar
+
+# IDE / editor
+.idea/
+*.iml
+.vscode/
+*.class

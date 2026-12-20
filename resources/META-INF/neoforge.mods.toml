@@ -1,0 +1,65 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "MIT"
+
+[[mods]]
+modId = "eyelib_slot_sync_fix_patpat_compat"
+version = "26.12.20"
+displayName = "Eyelib Slot Sync Fix & PatPat Compat"
+authors = "YellowSeaFlame"
+credits = "补丁作者：YellowSeaFlame | 对接模组：eyelib（原作者 TT432）、dokimobs（原作者 TT432）、PatPat（原作者 LopyMine）、附魔灌注台，本补丁不修改其本体"
+logoFile = "logo.png"
+description = '''
+独立修复补丁（NeoForge 1.21.1）。
+
+一、槽位同步修复
+修复对象：eyelib 21.1.42 的 track.common.AbstractContainerMenuMixin。
+
+根因：该 mixin 把 AbstractContainerMenu.triggerSlotListeners 里的 ItemStack.matches 包成
+matches(...) && ItemTrackApi.hasSameTrackId(...)；而 ItemTrackApi.getId 在物品缺少 eyelib_track_id
+标签时回退到 ItemStack.hashCode()（ItemStack 未覆写 hashCode，即 identity hash）。lastSlots 中保存的
+是 itemstack::copy 生成的副本，identity hash 与源不同，于是"内容完全一致"也被判为"槽位已变更"，
+每次 broadcastChanges 都重新触发 ContainerListener。附魔灌注台这类在 slotChanged 中回写槽位并再次
+broadcastChanges 的模组因此陷入 broadcastChanges -> slotsChanged -> slotChanged 的无限递归，
+抛出 StackOverflowError（Exception in server tick loop）。
+
+修复方式：用 mixin 在 triggerSlotListeners 的执行窗口内把 hasSameTrackId 强制为 true，
+即恢复原版 ItemStack.matches 语义；窗口外 eyelib 的 track id 逻辑完全不变。
+
+二、PatPat 兼容
+PatPat 的摸头手势通过 mixin 挂在原版 EntityRenderer.render 内部的 shouldShowName 调用点入队。
+dokimobs/eyelib 娘化实体走 eyelib 自有渲染漏斗，绕过原版 EntityRenderer 链路，
+PatPat 的注入点收不到娘化实体，于是摸头只有音效、不出手掌。
+
+修复方式：用 mixin 在 eyelib 自有漏斗 EntityRenderOrchestrator.renderEntityFromParams 入口兜底，
+反射取出实体、姿态栈、缓冲源、光照与 partialTick，复用 PatPat 公开静态 API 把手势补入渲染队列；
+仅对 eyelib 接管的实体补排，普通原版牛仍走 PatPat 自身路径，不重复画手。PatPat 与 eyelib 均为可选依赖，
+未安装时本兼容层自动空转。不修改、不重打包 eyelib 与 PatPat 本体，不拷贝其源码。
+'''
+
+[[mixins]]
+config = "patchbridge.mixins.json"
+
+[[mixins]]
+config = "patchbridge.compat.mixins.json"
+
+[[dependencies.eyelib_slot_sync_fix_patpat_compat]]
+modId = "neoforge"
+type = "REQUIRED"
+versionRange = "[21,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.eyelib_slot_sync_fix_patpat_compat]]
+modId = "minecraft"
+type = "REQUIRED"
+versionRange = "[1.21.1]"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.eyelib_slot_sync_fix_patpat_compat]]
+modId = "patpat"
+type = "OPTIONAL"
+versionRange = "[1,)"
+ordering = "AFTER"
+side = "CLIENT"

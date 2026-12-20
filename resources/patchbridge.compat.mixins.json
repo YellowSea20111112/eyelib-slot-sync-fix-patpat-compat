@@ -1,0 +1,13 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "com.yellowseaflame.patchbridge.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "ItemTrackApiMixin",
+    "EyelibOrchestratorMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
