@@ -7,7 +7,7 @@ modId = "eyelib_slot_sync_fix_patpat_compat"
 version = "26.12.20"
 displayName = "Eyelib Slot Sync Fix & PatPat Compat"
 authors = "YellowSeaFlame"
-credits = "补丁作者：YellowSeaFlame | 对接模组：eyelib（原作者 TT432）、dokimobs（原作者 TT432）、PatPat（原作者 LopyMine）、附魔灌注台，本补丁不修改其本体"
+credits = "对接模组：eyelib（原作者 TT432）、dokimobs（原作者 TT432）、PatPat（原作者 LopyMine）、附魔灌注台，本补丁不修改其本体"
 logoFile = "logo.png"
 description = '''
 独立修复补丁（NeoForge 1.21.1）。
