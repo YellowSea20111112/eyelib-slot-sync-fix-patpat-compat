@@ -4,10 +4,10 @@ license = "MIT"
 
 [[mods]]
 modId = "eyelib_slot_sync_fix_patpat_compat"
-version = "26.12.20"
+version = "26.12.22"
 displayName = "Eyelib Slot Sync Fix & PatPat Compat"
 authors = "YellowSeaFlame"
-credits = "对接模组：eyelib（原作者 TT432）、dokimobs（原作者 TT432）、PatPat（原作者 LopyMine）、附魔灌注台，本补丁不修改其本体"
+credits = "兼容对接：eyelib、dokimobs、PatPat、TAC（永恒枪械工坊：零）、附魔灌注台；本补丁不修改上述模组本体"
 logoFile = "logo.png"
 description = '''
 独立修复补丁（NeoForge 1.21.1）。
@@ -35,6 +35,19 @@ PatPat 的注入点收不到娘化实体，于是摸头只有音效、不出手�
 反射取出实体、姿态栈、缓冲源、光照与 partialTick，复用 PatPat 公开静态 API 把手势补入渲染队列；
 仅对 eyelib 接管的实体补排，普通原版牛仍走 PatPat 自身路径，不重复画手。PatPat 与 eyelib 均为可选依赖，
 未安装时本兼容层自动空转。不修改、不重打包 eyelib 与 PatPat 本体，不拷贝其源码。
+
+三、TAC 热成像识别娘化实体
+修复对象：eyelib GPU 蒙皮路径与 TAC（永恒枪械工坊：零）热成像瞄具的兼容。
+
+根因：eyelib 开启 GPU 蒙皮（COMPUTE / VS 路径）时，娘化模型几何由预烘焙的 VertexBuffer /
+compute 批次独立直出，不经过 MultiBufferSource；而 TAC 热成像的白色轮廓 mask 只挂钩
+MultiBufferSource.getBuffer() 收集顶点，娘化实体的顶点进不了 mask 批次，瞄具内仍是暗色普通轮廓，
+原版生物则正常高亮。
+
+修复方式：保留 eyelib 原本的 GPU 蒙皮主渲染，另在 CPU 侧搭一条旁路——热成像收集阶段，
+对娘化模型每根可见骨骼按当前骨骼姿态把烘焙顶点变换一份，写入被 TAC 包装的
+MultiBufferSource，镜像进热成像 mask；GPU 主渲染流程与平时性能不受影响，非热成像阶段旁路
+零开销。TAC 与 eyelib 均为可选依赖，未安装时本兼容层自动空转。
 '''
 
 [[mixins]]
