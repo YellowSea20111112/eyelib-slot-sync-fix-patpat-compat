@@ -4,12 +4,6 @@
 
 Fixes the eyelib slot-tracking crash, PatPat head-pat on modeled mobs, and TACZ thermal scope recognition of modeled mobs.
 
-## Before / after
-
-| Without the patch | With the patch |
-|---|---|
-| ![before](screenshots/before_no-patch.gif) | ![after](screenshots/after_patched.gif) |
-
 ## Install
 
 - Minecraft **1.21.1** on **NeoForge**.
