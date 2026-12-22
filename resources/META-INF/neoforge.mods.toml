@@ -5,12 +5,12 @@ license = "MIT"
 [[mods]]
 modId = "eyelib_slot_sync_fix_patpat_compat"
 version = "26.12.22"
-displayName = "Eyelib 插槽同步修复、PatPat 兼容与 TACZ 热成像兼容"
+displayName = "Eyelib Slot Sync Fix, PatPat Compatibility & TACZ Thermal Compatibility"
 authors = "YellowSeaFlame"
-credits = "eyelib · dokimobs · PatPat · TACZ · 附魔灌注台"
+credits = "eyelib · dokimobs · PatPat · TACZ · Enchanting Infuser"
 logoFile = "logo.png"
 description = '''
-修复 eyelib 槽位崩溃、PatPat 摸头落地、TACZ 热成像识别娘化模型。
+Fixes the eyelib slot-tracking crash, PatPat head-pat on modeled mobs, and TACZ thermal scope recognition of modeled mobs.
 '''
 
 [[mixins]]

@@ -1,8 +1,14 @@
-# Eyelib 插槽同步修复、PatPat 兼容与 TACZ 热成像兼容
+# Eyelib Slot Sync Fix, PatPat Compatibility & TACZ Thermal Compatibility
 
 ![logo](resources/logo.png)
 
 Fixes the eyelib slot-tracking crash, PatPat head-pat on modeled mobs, and TACZ thermal scope recognition of modeled mobs.
+
+## Before / after
+
+| Without the patch | With the patch |
+|---|---|
+| ![before](screenshots/before_no-patch.gif) | ![after](screenshots/after_patched.gif) |
 
 ## Install
 
