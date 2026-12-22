@@ -5,7 +5,7 @@ license = "MIT"
 [[mods]]
 modId = "eyelib_slot_sync_fix_patpat_compat"
 version = "26.12.22"
-displayName = "Eyelib Slot Sync Fix & PatPat Compat"
+displayName = "Eyelib 插槽同步修复、PatPat 兼容与 TACZ 热成像兼容"
 authors = "YellowSeaFlame"
 credits = "eyelib · dokimobs · PatPat · TACZ · 附魔灌注台"
 logoFile = "logo.png"

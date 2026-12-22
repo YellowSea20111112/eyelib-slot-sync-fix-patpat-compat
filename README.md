@@ -1,4 +1,4 @@
-# Eyelib Slot Sync Fix & PatPat Compat
+# Eyelib 插槽同步修复、PatPat 兼容与 TACZ 热成像兼容
 
 ![logo](resources/logo.png)
 
