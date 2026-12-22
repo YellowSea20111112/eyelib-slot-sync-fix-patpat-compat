@@ -7,10 +7,10 @@ modId = "eyelib_slot_sync_fix_patpat_compat"
 version = "26.12.22"
 displayName = "Eyelib Slot Sync Fix & PatPat Compat"
 authors = "YellowSeaFlame"
-credits = "eyelib · dokimobs · PatPat · TAC · 附魔灌注台"
+credits = "eyelib · dokimobs · PatPat · TACZ · 附魔灌注台"
 logoFile = "logo.png"
 description = '''
-修复 eyelib 槽位崩溃、PatPat 摸头落地、TAC 热成像识别娘化模型。
+修复 eyelib 槽位崩溃、PatPat 摸头落地、TACZ 热成像识别娘化模型。
 '''
 
 [[mixins]]

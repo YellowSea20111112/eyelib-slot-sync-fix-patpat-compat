@@ -2,7 +2,7 @@
 
 ![logo](resources/logo.png)
 
-Fixes the eyelib slot-tracking crash, PatPat head-pat on modeled mobs, and TAC thermal scope recognition of modeled mobs.
+Fixes the eyelib slot-tracking crash, PatPat head-pat on modeled mobs, and TACZ thermal scope recognition of modeled mobs.
 
 ## Before / after
 
@@ -14,7 +14,7 @@ Fixes the eyelib slot-tracking crash, PatPat head-pat on modeled mobs, and TAC t
 
 - Minecraft **1.21.1** on **NeoForge**.
 - Grab the jar from the [Releases page](releases) and drop it into the `mods/` folder.
-- eyelib, dokimobs, PatPat and TAC are optional; the patch sits idle if any is missing.
+- eyelib, dokimobs, PatPat and TACZ are optional; the patch sits idle if any is missing.
 
 ## Build
 
@@ -28,4 +28,4 @@ MIT.
 
 - eyelib / dokimobs: TT432
 - PatPat: LopyMine
-- TAC (Timeless & Classics Guns: Zero): Serene Wave Studio / Timeless Squad
+- TACZ (Timeless & Classics Guns: Zero): Serene Wave Studio / Timeless Squad
