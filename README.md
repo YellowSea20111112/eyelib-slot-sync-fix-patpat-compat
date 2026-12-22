@@ -4,11 +4,19 @@
 
 Fixes the eyelib slot-tracking crash, PatPat head-pat on modeled mobs, and TACZ thermal scope recognition of modeled mobs.
 
-## Before / after
+## PatPat head-pat — before / after
 
 | Without the patch | With the patch |
 |---|---|
 | ![before](screenshots/before_no-patch.gif) | ![after](screenshots/after_patched.gif) |
+
+## TACZ thermal imaging — before / after (added in 26.12.22)
+
+The thermal scope section below was added in version **26.12.22**; modeled mobs were not highlighted in the thermal scope before that release.
+
+| Without the patch | With the patch |
+|---|---|
+| ![thermal before](screenshots/thermal_before_26.12.22.gif) | ![thermal after](screenshots/thermal_after_26.12.22.gif) |
 
 ## Install
 
